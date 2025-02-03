@@ -1,0 +1,234 @@
+[toc]
+
+---
+
+# English
+
+## Self-Troubleshooting for pLink3 Crashes or Prolonged Runtime
+
+### Troubleshooting flow
+
+1. [Verify pLink3 Installation Requirements](#installation-requirements)
+2. [Unsupported Mass Spectrometry Data Acquisition Methods](#supported-ms-acquisition-methods)
+3. [If Stopped When Starting: Check Successful Spectra Extraction from RAW Files](#failed-spectra-extraction)
+4. [Prolonged Search: Determine Whether Still Running or Crashed](#search-crash-confirmation)
+5. [Causes of Prolonged Search Time](#prolonged-search-causes)
+6. [How to Report Software Bugs](#reporting-bugs)
+
+---
+
+### Installation Requirements
+
+1. **Windows 7 is NOT supported**.
+2. **Verify complete installation**:
+   * Some Python modules packaged with `pyinstaller` may be silently quarantined by antivirus software.
+   * Confirm the existence of these files in the `./bin/` subdirectory of pLink3 installation folder:
+     * `./pParse2Plus/pParse2Plus.exe`
+     * `./MultiProcess/MultiProcess.exe`
+     * `./RerankOut/RerankOut.exe`
+     * `./pLinkFDR/pLinkFDR.exe`
+   * If any EXE is missing, restore it from your antivirus quarantine and whitelist the folder. Reinstallation may also help.
+   * Rest assured: We've scanned our software with Windows Defender—it is safe.
+3. **Avoid spaces in pLink3 installation path**:
+   * Common issues: Spaces in username or installation folders like `Program Files` or `Program Files (x86)`.
+4. **Ensure read/write permissions** for:
+   * pLink3 installation directory (especially `./bin/`)
+   * Folders containing RAW files, FASTA databases, and search task results.
+   * Quick test: Create/edit a TXT file in these folders to verify permissions.
+
+---
+
+### Supported MS Acquisition Methods
+
+* **Supported**:
+  * MS2-HCD-Orbitrap
+  * MS2-HCD-Astral
+  * MS2-CID-TOF
+* **Unsupported**:
+  * MS2-IonTrap
+  * MS3
+
+---
+
+### Failed Spectra Extraction
+
+1. **Check successful spectrum extraction**:
+   * If you see an entry like the following in the log window of the interface, it indicates that spectra were successfully extracted and the search phase has begun:
+     ``[pLink3] Loaded 5000 spectra, 5000 / 123456``
+   * Check if `.pf2` and `_pParse2Plus.flag` files are generated in the folder stored the raw files.
+     * The number of `.pf2` and `_pParse2Plus.flag` files should match the number of raw files.
+2. **Important**: For different pLink versions, it's best to reprocess RAW files in a *new empty folder*, especially when switching between pLink2 and pLink3, as spectrum extraction algorithm is significantly different.
+3. **Select correct MS Data Format** for your data:
+   * `RAW (Orbitrap)`: Older Thermo Orbitrap instruments.
+   * `RAW (FAIMS)(Orbitrap New Instrument, Ascend)`: FAIMS-enabled Orbitrap instruments, or newer Thermo Orbitrap instruments (e.g., Ascend).
+   * `RAW (Astral)(FAIMS)`: Thermo Astral instruments (with/without FAIMS).
+   * `d (timsTOF)`: Bruker timsTOF instruments.
+4. **For `RAW (Orbitrap)`**: Required to install MSFileReader.
+   * Tutorial: [how-to-install-msfilereader](https://github.com/pFindStudio/pLink2/wiki/FAQ#how-to-install-msfilereader)
+6. **Sometimes RAW files may be corrupted**:
+   * Test with Thermo’s official Xcalibur software. If Xcalibur cannot open the file, it is corrupted.
+   * If the raw files were downloaded from platforms like ProteomeXchange, try re-downloading them.
+7. **RAW file attributes**: Ensure file attribute is `A` (not `N`).
+   Fix guide: [pXtract Exception: Find no raws in *.raw](https://github.com/pFindStudio/pLink2/issues/45)
+
+---
+
+### Search Crash Confirmation
+
+1. **Check process status**:
+   * In Task Manager, verify if `searcher.exe` is still running and utilizing CPU.
+2. **Search speed performance reference**:
+   * pLink3 is quite fast. If the search still hasn't completed after 1 or several days for smaller datasets, it may have crashed.
+   * We tested a search with 167 raw files (QEHF instrument, Ecoli-4k full database) that completed in about 4 hours:
+        * CPU: Intel(R) Xeon(R) Gold 6254 CPU @ 3.10GHz
+        * Multi-Process: 36 processes
+
+---
+
+### Prolonged Search Causes
+
+1. **Oversized FASTA database**:
+   * While pLink3 supports human-reviewed databases (~20k proteins), databases with >100k proteins will significantly slow searches.
+2. **Too many variable modifications added**:
+   * While pLink3 supports multiple variable modifications, an excessive number will drastically increase search time due to the exponential growth of search space.
+   * **Critical distinctions**:
+     * `Acetyl[AnyN-term]`: Modifies *all peptide N-termini*.
+     * `Acetyl[ProteinN-term]`: Modifies *only protein N-termini*.
+3. **Non-specific modification sites**: Allowing modifications on multiple residue types.
+
+---
+
+### Reporting Bugs
+
+Submit the following to help us diagnose issues:
+
+1. Screenshots of:
+   * Log window
+   * Parameter Summary window
+2. Search parameter file: `.plink` file from the result folder.
+3. Log files (if available): In the result task folder
+   * `*_MultiProcess.log`
+   * `./tmps/log.out`
+   * `./tmps/pLinkFDR.log`
+4. **If you selected the disulfide bond workflow**:
+   * In the `./tmps/` folder, you’ll find two sub-tasks: `basic_ss`, `complex_ss0`
+   * In addition to the main task parameter file, include parameter/log files from these subfolders.
+
+---
+
+# 中文
+
+## pLink3运行崩溃或时间过长-自我排查
+
+### 排查流程
+
+1. [确认pLink3安装符合要求](#安装要求)
+2. [不支持的质谱数据采集方式](#支持的质谱数据采集方式)
+3. [若开始即停止，判断是否成功从raw文件中成功提取到谱图](#没能成功提取谱图)
+4. [搜索时间过长，判断是否仍在搜索中，还是已经崩溃](#搜索已经崩溃)
+5. [搜索时间过长的原因](#搜索时间过长的原因)
+6. [如何报告软件bug](#如何报告软件bug)
+
+---
+
+### 安装要求
+
+1. **不支持Windows7的操作系统**。
+2. **确认安装完整**：
+   * 因部分python模块使用pyinstaller打包，可能有时会被杀毒软件静默误杀。
+   * 确认在安装目录的./bin/文件夹中各文件存在:
+     * `./pParse2Plus/pParse2Plus.exe`
+     * `./MultiProcess/MultiProcess.exe`
+     * `./RerankOut/RerankOut.exe`
+     * `./pLinkFDR/pLinkFDR.exe`
+   * 若发现部分exe缺失，请从杀毒软件中还原放出，并设入白名单，也可重新安装。
+   * 请放心，我们使用windows defender扫描过，我们的软件是安全的。
+3. **pLink3安装路径中不要带空格**：
+   * 可能电脑用户名中有空格。
+   * 安装在了带空格的文件夹中，例如 `Program Files`、`Program Files (x86)`
+4. **pLink3相关文件夹有读写的权限**：
+   * 包括pLink3安装目录的 `./bin/`文件夹，储存raw、fasta、任务结果等文件夹。
+   * 测试文件夹有读写权限的简单办法：
+     * 在文件夹中新建一个文本txt文件，随便写点什么，看是否可以成功保存。
+
+---
+
+### 支持的质谱数据采集方式
+
+* **支持**：
+  * MS2-HCD-Orbitrap
+  * MS2-HCD-Astral
+  * MS2-CID-TOF
+* **不支持**：
+  * MS2-IonTrap
+  * MS3
+
+---
+
+### 没能成功提取谱图
+
+1. **判断是否成功从raw文件中成功提取到谱图**：
+   * 在界面的日志窗口中，若出现下面类似条目，才证明成功提取谱图，已经进入到搜索环节：
+     ``[pLink] Loaded 5000 spectra, 5000 / 123456``
+   * 存放raw的文件夹中，有产生 `.pf2`和 `_pParse2Plus.flag`结尾的文件。
+     * `_pParse2Plus.flag`文件数目应与raw总数相同。
+2. **注意**：不同版本的pLink，最好将raw文件单独放在一个**新的干净的**文件夹，重新让pLink提取谱图，**特别是pLink2和pLink3谱图提取有了较大的不同**。
+3. **不同仪器采集数据，选用正确的 `MS Data Format`**：
+   * `RAW (Orbitrap)`:
+     * 较早的Thermo的Orbitrap仪器。
+   * `RAW (FAIMS)(Orbitrap New Instrument, Ascend)`:
+     * 使用了FAIMS的Orbitrap仪器，或Thermo较新的Orbitrap仪器，例如Ascend。
+   * `RAW (Astral)(FAIMS)`:
+     * Thermo的Astral仪器，或同时使用了FAIMS。
+   * `d (timsTOF)`:
+     * Bruker的timsTOF仪器。
+4. **选用 `RAW (Orbitrap)`，需要安装MSFileReader**：
+   * 教程：[how-to-install-msfilereader](https://github.com/pFindStudio/pLink2/wiki/FAQ#how-to-install-msfilereader)
+5. **有时raw文件会有损坏**：
+   * 可通过Thermo官方的Xcalibur软件测试。若Xcalibur也打不开，证明raw文件已损坏。
+   * 若是从ProteomeXchange等平台上下载的raw，可以尝试重新下载。
+6. **raw文件属性为 `N`，修改为 `A`**。
+   * 教程: [pXtract Exception: Find no raws in *.raw](https://github.com/pFindStudio/pLink2/issues/45)
+
+---
+
+### 搜索已经崩溃
+
+1. **判断是否仍在搜索中，还是已经崩溃**：
+   * 在任务管理器中，查看是否还存在searcher.exe的进程，并占用着CPU。
+2. **速度性能参考**：
+   * pLink3有较快的速度。若数据量不大时，超过1天或几天搜索仍没有结束，可能已经崩溃。
+   * 我们测试搜索167个raw(QEHF仪器采集)，Ecoli-4k全库，搜索仅用时约4hr
+     * CPU：Intel(R)Xeon(R) Gold 6254 CPU @ 3.10GHz
+     * Multi-Process: 36进程
+
+---
+
+### 搜索时间过长的原因
+
+1. **fasta数据库特别巨大**
+   * 虽pLink3支持human-reviewed（含2w蛋白）全库的搜索，但若fasta中有几十万的蛋白，那将耗时非常长。
+2. **添加了太多可变修饰**
+   * 虽pLink3支持多个可变修饰，但若可变修饰太多，将耗时非常长。因可变修饰引起的搜索空间膨胀是指数级的。
+   * **需要特别注意:**
+     * `Acetyl[AnyN-term]`: 意为修饰所有的肽段的N端。
+     * `Acetyl[ProteinN-term]`: 意为仅修饰蛋白的N端。
+3. **可变修饰的位点非特异**，即允许修饰在多个氨基酸位点。
+
+---
+
+### 如何报告软件bug
+
+* 可以一次性给我们提交以下材料，方便定位bug:
+  * 界面日志窗口的截图
+  * 界面参数Summary窗口的截图
+  * 搜索参数： 在结果任务文件夹中，后缀为 `.plink`
+  * 日志文件（若存在）： 在结果任务文件夹中
+    * `_MultiProcess.log`结尾文件
+    * `./tmps/log.out`
+    * `./tmps/pLinkFDR.log`
+  * **若选择二硫键流程**：
+    * `./tmps/`中有两个子任务: `basic_ss`, `complex_ss0`
+    * 除主任务参数文件，也包括两个子任务的参数文件和日志文件。
+
+---
