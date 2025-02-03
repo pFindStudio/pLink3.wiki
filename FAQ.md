@@ -8,7 +8,7 @@
 
 ### Troubleshooting flow
 
-1. [Verify pLink3 Installation Requirements](#installation-requirements)
+1. [Verify pLink3 Installation and Hardware Requirements](#installation-and-hardware-requirements)
 2. [Unsupported Mass Spectrometry Data Acquisition Methods](#supported-ms-acquisition-methods)
 3. [If Stopped When Starting: Check Successful Spectra Extraction from RAW Files](#failed-spectra-extraction)
 4. [Prolonged Search: Determine Whether Still Running or Crashed](#search-crash-confirmation)
@@ -17,7 +17,7 @@
 
 ---
 
-### Installation Requirements
+### Installation and Hardware Requirements
 
 1. **Windows 7 is NOT supported**.
 2. **Verify complete installation**:
@@ -29,9 +29,13 @@
      * `./pLinkFDR/pLinkFDR.exe`
    * If any EXE is missing, restore it from your antivirus quarantine and whitelist the folder. Reinstallation may also help.
    * Rest assured: We've scanned our software with Windows Defender—it is safe.
-3. **Avoid spaces in pLink3 installation path**:
+3. **Memory Requirements**:
+   * The more CPU threads or processes you set, the more memory will be required.
+   * The more variable modifications you add, the more memory will be needed.
+   * When setting only one variable modification `Oxidation[M]`, **each thread** will require approximately 1-2GB RAW.
+4. **Avoid spaces in pLink3 installation path**:
    * Common issues: Spaces in username or installation folders like `Program Files` or `Program Files (x86)`.
-4. **Ensure read/write permissions** for:
+5. **Ensure read/write permissions** for:
    * pLink3 installation directory (especially `./bin/`)
    * Folders containing RAW files, FASTA databases, and search task results.
    * Quick test: Create/edit a TXT file in these folders to verify permissions.
@@ -122,7 +126,7 @@ Submit the following to help us diagnose issues:
 
 ### 排查流程
 
-1. [确认pLink3安装符合要求](#安装要求)
+1. [确认pLink3符合安装与硬件要求](#安装与硬件要求)
 2. [不支持的质谱数据采集方式](#支持的质谱数据采集方式)
 3. [若开始即停止，判断是否成功从raw文件中成功提取到谱图](#没能成功提取谱图)
 4. [搜索时间过长，判断是否仍在搜索中，还是已经崩溃](#搜索已经崩溃)
@@ -131,7 +135,7 @@ Submit the following to help us diagnose issues:
 
 ---
 
-### 安装要求
+### 安装与硬件要求
 
 1. **不支持Windows7的操作系统**。
 2. **确认安装完整**：
@@ -143,10 +147,14 @@ Submit the following to help us diagnose issues:
      * `./pLinkFDR/pLinkFDR.exe`
    * 若发现部分exe缺失，请从杀毒软件中还原放出，并设入白名单，也可重新安装。
    * 请放心，我们使用windows defender扫描过，我们的软件是安全的。
-3. **pLink3安装路径中不要带空格**：
+3. **足够的内存**：
+   * 设置的CPU线程数或进程越多，需要的内存越多。
+   * 可变修饰越多，需要的内存越多。
+   * 在仅设置一个可变修饰`Oxidation[M]`时，每个线程大约需要1-2GB的内存。
+4. **pLink3安装路径中不要带空格**：
    * 可能电脑用户名中有空格。
    * 安装在了带空格的文件夹中，例如 `Program Files`、`Program Files (x86)`
-4. **pLink3相关文件夹有读写的权限**：
+5. **pLink3相关文件夹有读写的权限**：
    * 包括pLink3安装目录的 `./bin/`文件夹，储存raw、fasta、任务结果等文件夹。
    * 测试文件夹有读写权限的简单办法：
      * 在文件夹中新建一个文本txt文件，随便写点什么，看是否可以成功保存。
