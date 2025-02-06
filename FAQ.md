@@ -34,13 +34,29 @@
      * `./pLinkFDR/pLinkFDR.exe`
    * If any EXE is missing, restore it from your antivirus quarantine and whitelist the folder. Reinstallation may also help.
    * Rest assured: We've scanned our software with Windows Defender—it is safe.
-3. **Memory Requirements**:
+3. **Verify Integrity of pLink BAT Scripts**
+   * pLink internally executes BAT scripts (`.bat`) to complete specific tasks (these are safe operations calling pLink's own modules). 
+   * However, some users have reported that antivirus software may mistakenly flag and erase the contents of certain BAT script files.  
+   * Example: The `./bin/MultiProcess.bat` file, which should contain the following code, was found empty by some users:  
+      ```bat
+      @echo off
+
+      set fpath=%1
+      echo [MultiProcess] %fpath%
+      "MultiProcess\MultiProcess.exe" %fpath%
+      ```  
+   * **Verification Method**: Open BAT files with a text editor to confirm they are not empty.  
+   * Other critical BAT scripts to check include:  
+      * `./bin/pParse2Plus.bat`  
+      * `./bin/RerankOut.bat`  
+      * `./bin/pLinkFDR.bat`  
+4. **Memory Requirements**:
    * The more CPU threads or processes you set, the more memory will be required.
    * The more variable modifications you add, the more memory will be needed.
    * When setting only one variable modification `Oxidation[M]`, **each thread** will require approximately 1-2GB RAW.
-4. **Avoid spaces in pLink3 installation path**:
+5. **Avoid spaces in pLink3 installation path**:
    * Common issues: Spaces in username or installation folders like `Program Files` or `Program Files (x86)`.
-5. **Ensure read/write permissions** for:
+6. **Ensure read/write permissions** for:
    * pLink3 installation directory (especially `./bin/`)
    * Folders containing RAW files, FASTA databases, and search task results.
    * Quick test: Create/edit a TXT file in these folders to verify permissions.
@@ -152,14 +168,30 @@ Submit the following to help us diagnose issues:
      * `./pLinkFDR/pLinkFDR.exe`
    * 若发现部分exe缺失，请从杀毒软件中还原放出，并设入白名单，也可重新安装。
    * 请放心，我们使用windows defender扫描过，我们的软件是安全的。
-3. **足够的内存**：
+3. **确认pLink调用的bat脚本完整**
+   * pLink内部通过调用一些bat脚本来完成某些环节的任务（这是安全的，都是在调用pLink自己的模块）。
+   * 但有用户发现因杀毒软件误判，清空了部分bat脚本文件内的内容。
+   * 例如：`./bin/MultiProcess.bat`本该如下，但有用户打开后发现变成了空白：
+      * ```bat
+         @echo off
+
+         set fpath=%1
+         echo [MultiProcess] %fpath%
+         "MultiProcess\MultiProcess.exe" %fpath%
+        ```
+   * **核查方法**：可文本编辑器打开bat文件，确认每个bat脚本文件不为空。
+   * 其它还包括bat脚本：
+      * `./bin/pParse2Plus.bat`
+      * `./bin/RerankOut.bat`
+      * `./bin/pLinkFDR.bat`
+4. **足够的内存**：
    * 设置的CPU线程数或进程越多，需要的内存越多。
    * 可变修饰越多，需要的内存越多。
    * 在仅设置一个可变修饰`Oxidation[M]`时，每个线程大约需要1-2GB的内存。
-4. **pLink3安装路径中不要带空格**：
+5. **pLink3安装路径中不要带空格**：
    * 可能电脑用户名中有空格。
    * 安装在了带空格的文件夹中，例如 `Program Files`、`Program Files (x86)`
-5. **pLink3相关文件夹有读写的权限**：
+6. **pLink3相关文件夹有读写的权限**：
    * 包括pLink3安装目录的 `./bin/`文件夹，储存raw、fasta、任务结果等文件夹。
    * 测试文件夹有读写权限的简单办法：
      * 在文件夹中新建一个文本txt文件，随便写点什么，看是否可以成功保存。
