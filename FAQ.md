@@ -128,8 +128,9 @@
 Submit the following to help us diagnose issues:
 
 1. Screenshots of:
-   * Log window
-   * Parameter Summary window
+   * GUI Log window
+      * It's recommended to click the `Save Report` button in the upper-left corner of the `Output` window to save the logs, then send the file to us.
+   * GUI Parameter `Summary` window
 2. Search parameter file: `.plink` file from the result folder.
 3. Log files (if available): In the result task folder
    * `*_MultiProcess.log`
@@ -265,8 +266,10 @@ Submit the following to help us diagnose issues:
 ### 如何报告软件bug
 
 * 可以一次性给我们提交以下材料，方便定位bug:
-  * 界面日志窗口的截图
-  * 界面参数Summary窗口的截图
+  * 界面的截图
+    * 日志窗口
+       * 最好是点击`Output`窗口左上角`Save Report`按钮，保存窗口的日志，然后将文件发于我们。
+    * 参数`Summary`窗口
   * 搜索参数： 在结果任务文件夹中，后缀为 `.plink`
   * 日志文件（若存在）： 在结果任务文件夹中
     * `_MultiProcess.log`结尾文件
