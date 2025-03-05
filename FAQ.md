@@ -127,7 +127,7 @@
 
 Submit the following to help us diagnose issues:
 
-1. Screenshots of:
+1. Screenshots of pLink GUI:
    * GUI Log window
       * It's recommended to click the `Save Report` button in the upper-left corner of the `Output` window to save the logs, then send the file to us.
    * GUI Parameter `Summary` window
@@ -135,8 +135,11 @@ Submit the following to help us diagnose issues:
 3. Log files (if available): In the result task folder
    * `*_MultiProcess.log`
    * `./tmps/log.out`
+   * `./tmps/RerankOut.log`
    * `./tmps/pLinkFDR.log`
-4. **If you selected the disulfide bond workflow**:
+4. Run the search in command-line mode, then provide a screenshot of **the error message displayed in the command prompt (cmd) window**.
+   * Command-line mode tutorial: [Running pLink via Command Line](https://github.com/pFindStudio/pLink3/wiki/Tips&Tricks#running-plink-via-command-line)
+5. **If you selected the disulfide bond workflow**:
    * In the `./tmps/` folder, you’ll find two sub-tasks: `basic_ss`, `complex_ss0`
    * In addition to the main task parameter file, include parameter/log files from these subfolders.
 
@@ -173,13 +176,13 @@ Submit the following to help us diagnose issues:
    * pLink内部通过调用一些bat脚本来完成某些环节的任务（这是安全的，都是在调用pLink自己的模块）。
    * 但有用户发现因杀毒软件误判，清空了部分bat脚本文件内的内容。
    * 例如：`./bin/MultiProcess.bat`本该如下，但有用户打开后发现变成了空白：
-      * ```bat
-         @echo off
+      ```bat
+      @echo off
 
-         set fpath=%1
-         echo [MultiProcess] %fpath%
-         "MultiProcess\MultiProcess.exe" %fpath%
-        ```
+      set fpath=%1
+      echo [MultiProcess] %fpath%
+      "MultiProcess\MultiProcess.exe" %fpath%
+      ```
    * **核查方法**：可文本编辑器打开bat文件，确认每个bat脚本文件不为空。
    * 其它还包括bat脚本：
       * `./bin/pParse2Plus.bat`
@@ -265,18 +268,21 @@ Submit the following to help us diagnose issues:
 
 ### 如何报告软件bug
 
-* 可以一次性给我们提交以下材料，方便定位bug:
-  * 界面的截图
-    * 日志窗口
-       * 最好是点击`Output`窗口左上角`Save Report`按钮，保存窗口的日志，然后将文件发于我们。
-    * 参数`Summary`窗口
-  * 搜索参数： 在结果任务文件夹中，后缀为 `.plink`
-  * 日志文件（若存在）： 在结果任务文件夹中
-    * `_MultiProcess.log`结尾文件
-    * `./tmps/log.out`
-    * `./tmps/pLinkFDR.log`
-  * **若选择二硫键流程**：
-    * `./tmps/`中有两个子任务: `basic_ss`, `complex_ss0`
-    * 除主任务参数文件，也包括两个子任务的参数文件和日志文件。
+可以一次性给我们提交以下材料，方便定位bug:
+1. pLink界面的截图
+   * 界面日志窗口
+      * 最好是点击`Output`窗口左上角`Save Report`按钮，保存窗口的日志，然后将文件发于我们。
+   * 界面参数`Summary`窗口
+2. 搜索参数： 在结果任务文件夹中，后缀为 `.plink`
+3. 日志文件（若存在）： 在结果任务文件夹中
+   * `_MultiProcess.log`结尾文件
+   * `./tmps/log.out`
+   * `./tmps/RerankOut.log`
+   * `./tmps/pLinkFDR.log`
+4. 使用命令行模式运行搜索，然后提供**命令提示符（cmd）窗口显示的错误信息截图**
+   * 命令行模式教程：[命令行运行pLink](https://github.com/pFindStudio/pLink3/wiki/Tips&Tricks#%E5%91%BD%E4%BB%A4%E8%A1%8C%E8%BF%90%E8%A1%8Cplink)
+5. **若选择二硫键流程**：
+   * `./tmps/`中有两个子任务: `basic_ss`, `complex_ss0`
+   * 除主任务参数文件，也包括两个子任务的参数文件和日志文件。
 
 ---
