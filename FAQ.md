@@ -53,7 +53,7 @@
 4. **Memory Requirements**:
    * The more CPU threads or processes you set, the more memory will be required.
    * The more variable modifications you add, the more memory will be needed.
-   * When setting only one variable modification `Oxidation[M]`, **each thread** will require approximately 1-2GB RAW.
+   * When setting only one variable modification `Oxidation[M]`, **each thread** will require approximately 1-2GB RAM.
 5. **Avoid spaces in pLink3 installation path**:
    * Common issues: Spaces in username or installation folders like `Program Files` or `Program Files (x86)`.
 6. **Ensure read/write permissions** for:

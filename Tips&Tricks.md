@@ -1,3 +1,8 @@
+* [English](#english)
+* [中文](#中文)
+
+---
+
 [toc]
 
 ---
@@ -63,6 +68,14 @@
 
 3. **Execute the search via command line**  
    * For command-line usage, refer to: [Running pLink via Command Line](#running-plink-via-command-line)  
+
+* **Another Method**
+   1. Similarly, wait for the pLink GUI to complete spectrum extraction (same as Step 1 in the previous method).  
+   2. In the GUI:  
+      - Navigate to `MS Data` → Set `MS Data Format` to `PF2`.  
+      - Load the pre-extracted `_CIDFT.pf2` spectral files.
+   3. Continue using the GUI to complete the parameter settings (without having to manually modify the `.plink` parameter file) and run the search.
+
 
 * **Notes**  
   * While this method enables pLink to search for CID-FT data, **HCD fragmentation is still recommended** as it generally provides more comprehensive fragmentation.  
@@ -130,6 +143,13 @@
 
 3. **使用命令行运行搜索参数文件**
    * 命令行模式教程：[命令行运行pLink](#命令行运行plink)
+
+* **另外一种方法**
+   1. 同样，等待pLink界面提取谱图完成，和上面方法第1步相同
+   2. 使用界面
+      - `MS Data` → `MS Data Format`选择`PF2`
+      - 载入已经提取完的`_CIDFT.pf2`谱图文件
+   3. 继续使用界面完成参数设置后（不用再手动修改`.plink`参数文件），进行搜索
 
 * **注意**
    * 虽然通过这种方法可以使得pLink搜索CID-FT数据，但我们仍然建议使用HCD进行肽碎裂，一般HCD碎裂相对更充分
