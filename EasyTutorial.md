@@ -11,7 +11,7 @@
 
 ## Choosing `MS Data Format`
 
-* **Explanation of Different `MS Data Format` Options**
+* **Explanation of `MS Data Format` Options**
    * `RAW (Orbitrap)`:
      * Earlier Thermo Orbitrap instruments
      * Does not support FAIMS
@@ -56,7 +56,7 @@
 # 中文
 
 ## 选择`MS Data Format`
-* **不同`MS Data Format`解释**
+* **`MS Data Format`各项的解释**
    * `RAW (Orbitrap)`:
      * 较早的Thermo的Orbitrap仪器
      * 不支持FAIMS

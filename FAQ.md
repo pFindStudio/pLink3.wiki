@@ -84,10 +84,7 @@
      * The number of `.pf2` and `_pParse2Plus.flag` files should match the number of raw files.
 2. **Important**: For different pLink versions, it's best to reprocess RAW files in a *new empty folder*, especially when switching between pLink2 and pLink3, as spectrum extraction algorithm is significantly different.
 3. **Select correct MS Data Format** for your data:
-   * `RAW (Orbitrap)`: Older Thermo Orbitrap instruments.
-   * `RAW (FAIMS)(Orbitrap New Instrument, Ascend)`: FAIMS-enabled Orbitrap instruments, or newer Thermo Orbitrap instruments (e.g., Ascend).
-   * `RAW (Astral)(FAIMS)`: Thermo Astral instruments (with/without FAIMS).
-   * `d (timsTOF)`: Bruker timsTOF instruments.
+   * [Explanation of `MS Data Format` Options](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#choosing-ms-data-format)
 4. **For `RAW (Orbitrap)`**: Required to install MSFileReader.
    * Tutorial: [how-to-install-msfilereader](https://github.com/pFindStudio/pLink2/wiki/FAQ#how-to-install-msfilereader)
 6. **Sometimes RAW files may be corrupted**:
@@ -223,14 +220,7 @@ Submit the following to help us diagnose issues:
      * `_pParse2Plus.flag`文件数目应与raw总数相同。
 2. **注意**：不同版本的pLink，最好将raw文件单独放在一个**新的干净的**文件夹，重新让pLink提取谱图，**特别是pLink2和pLink3谱图提取有了较大的不同**。
 3. **不同仪器采集数据，选用正确的 `MS Data Format`**：
-   * `RAW (Orbitrap)`:
-     * 较早的Thermo的Orbitrap仪器。
-   * `RAW (FAIMS)(Orbitrap New Instrument, Ascend)`:
-     * 使用了FAIMS的Orbitrap仪器，或Thermo较新的Orbitrap仪器，例如Ascend。
-   * `RAW (Astral)(FAIMS)`:
-     * Thermo的Astral仪器，或同时使用了FAIMS。
-   * `d (timsTOF)`:
-     * Bruker的timsTOF仪器。
+   * [`MS Data Format`各项的解释](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#%E9%80%89%E6%8B%A9ms-data-format)
 4. **选用 `RAW (Orbitrap)`，需要安装MSFileReader**：
    * 教程：[how-to-install-msfilereader](https://github.com/pFindStudio/pLink2/wiki/FAQ#how-to-install-msfilereader)
 5. **有时raw文件会有损坏**：
