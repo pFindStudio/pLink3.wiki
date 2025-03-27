@@ -25,6 +25,7 @@
 ### Installation and Hardware Requirements
 
 1. **Windows 7 is NOT supported**.
+
 2. **Verify complete installation**:
    * Some Python modules packaged with `pyinstaller` may be silently quarantined by antivirus software.
    * Confirm the existence of these files in the `./bin/` subdirectory of pLink3 installation folder:
@@ -34,10 +35,11 @@
      * `./pLinkFDR/pLinkFDR.exe`
    * If any EXE is missing, restore it from your antivirus quarantine and whitelist the folder. Reinstallation may also help.
    * Rest assured: We've scanned our software with Windows Defender—it is safe.
+
 3. **Verify Integrity of pLink BAT Scripts**
    * pLink internally executes BAT scripts (`.bat`) to complete specific tasks (these are safe operations calling pLink's own modules). 
    * However, some users have reported that antivirus software may mistakenly flag and erase the contents of certain BAT script files.  
-   * Example: The `./bin/MultiProcess.bat` file, which should contain the following code, was found empty by some users:  
+   * Example: The `./bin/MultiProcess.bat` file was found empty by some users, which should contain the following code:  
       ```bat
       @echo off
 
@@ -50,12 +52,18 @@
       * `./bin/pParse2Plus.bat`  
       * `./bin/RerankOut.bat`  
       * `./bin/pLinkFDR.bat`  
+
 4. **Memory Requirements**:
    * The more CPU threads or processes you set, the more memory will be required.
    * The more variable modifications you add, the more memory will be needed.
    * When setting only one variable modification `Oxidation[M]`, **each thread** will require approximately 1-2GB RAM.
-5. **Avoid spaces in pLink3 installation path**:
-   * Common issues: Spaces in username or installation folders like `Program Files` or `Program Files (x86)`.
+
+5. **Avoid spaces or special characters in pLink3 installation path**:
+   * Possible issues: Spaces in the computer username. 
+   * Common issues: Spaces in installation folders like `Program Files` or `Program Files (x86)`.
+   * Do not include special characters, such as: Chinese, `=`, non-Latin scripts, etc. 
+   * Recommended path format: Use only numbers, English letters, `.`, `-`, `_`, etc.  
+
 6. **Ensure read/write permissions** for:
    * pLink3 installation directory (especially `./bin/`)
    * Folders containing RAW files, FASTA databases, and search task results.
@@ -99,11 +107,17 @@
 
 1. **Check process status**:
    * In Task Manager, verify if `searcher.exe` is still running and utilizing CPU.
+
 2. **Search speed performance reference**:
    * pLink3 is quite fast. If the search still hasn't completed after 1 or several days for smaller datasets, it may have crashed.
    * We tested a search with 167 raw files (QEHF instrument, Ecoli-4k full database) that completed in about 4 hours:
         * CPU: Intel(R) Xeon(R) Gold 6254 CPU @ 3.10GHz
         * Multi-Process: 36 processes
+
+3. **Avoid spaces or special characters in search-related paths or filenames**
+   * Involves paths or filenames for items such as `raw` data, `fasta` files, search tasks (result output), etc.  
+   * Do not include special characters, such as: Chinese, `=`, non-Latin scripts, etc.  
+   * Recommended path format: Use only numbers, English letters, `.`, `-`, `_`, etc. 
 
 ---
 
@@ -160,6 +174,7 @@ Submit the following to help us diagnose issues:
 ### 安装与硬件要求
 
 1. **不支持Windows7的操作系统**。
+
 2. **确认安装完整**：
    * 因部分python模块使用pyinstaller打包，可能有时会被杀毒软件静默误杀。
    * 确认在安装目录的./bin/文件夹中各文件存在:
@@ -169,10 +184,11 @@ Submit the following to help us diagnose issues:
      * `./pLinkFDR/pLinkFDR.exe`
    * 若发现部分exe缺失，请从杀毒软件中还原放出，并设入白名单，也可重新安装。
    * 请放心，我们使用windows defender扫描过，我们的软件是安全的。
+
 3. **确认pLink调用的bat脚本完整**
    * pLink内部通过调用一些bat脚本来完成某些环节的任务（这是安全的，都是在调用pLink自己的模块）。
    * 但有用户发现因杀毒软件误判，清空了部分bat脚本文件内的内容。
-   * 例如：`./bin/MultiProcess.bat`本该如下，但有用户打开后发现变成了空白：
+   * 例如：`./bin/MultiProcess.bat`有用户打开后发现是个空文件，但本该内容如下：
       ```bat
       @echo off
 
@@ -185,13 +201,18 @@ Submit the following to help us diagnose issues:
       * `./bin/pParse2Plus.bat`
       * `./bin/RerankOut.bat`
       * `./bin/pLinkFDR.bat`
+
 4. **足够的内存**：
    * 设置的CPU线程数或进程越多，需要的内存越多。
    * 可变修饰越多，需要的内存越多。
    * 在仅设置一个可变修饰`Oxidation[M]`时，每个线程大约需要1-2GB的内存。
-5. **pLink3安装路径中不要带空格**：
+
+5. **pLink3安装路径中不要带空格或特殊字符**：
    * 可能电脑用户名中有空格。
-   * 安装在了带空格的文件夹中，例如 `Program Files`、`Program Files (x86)`
+   * 安装在了带空格的文件夹中，例如 `Program Files`、`Program Files (x86)`。
+   * 不要含特殊字符，包括：中文、`=`、小语种等。
+   * 安装路径建议：最好仅由数字、英文字母、`.`、`-`、`_`等组成。
+
 6. **pLink3相关文件夹有读写的权限**：
    * 包括pLink3安装目录的 `./bin/`文件夹，储存raw、fasta、任务结果等文件夹。
    * 测试文件夹有读写权限的简单办法：
@@ -235,11 +256,17 @@ Submit the following to help us diagnose issues:
 
 1. **判断是否仍在搜索中，还是已经崩溃**：
    * 在任务管理器中，查看是否还存在searcher.exe的进程，并占用着CPU。
+
 2. **速度性能参考**：
    * pLink3有较快的速度。若数据量不大时，超过1天或几天搜索仍没有结束，可能已经崩溃。
    * 我们测试搜索167个raw(QEHF仪器采集)，Ecoli-4k全库，搜索仅用时约4hr
      * CPU：Intel(R)Xeon(R) Gold 6254 CPU @ 3.10GHz
      * Multi-Process: 36进程
+
+3. **相关路径或文件名中不要有空格或特殊字符**
+   * 涉及：raw、fasta、search task(result output)等路径或文件名。
+   * 不要含特殊字符，包括：中文、`=`、小语种等。
+   * 路径或文件名建议：最好仅由数字、英文字母、`.`、`-`、`_`等组成。
 
 ---
 
