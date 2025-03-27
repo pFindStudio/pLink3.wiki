@@ -178,6 +178,24 @@ Submit the following to help us diagnose issues:
 
 ---
 
+## Registration Issues
+
+### License Invalid
+
+* Licenses are **not interchangeable** between different computers, and sometimes licenses for **different versions of pLink** are also incompatible.
+   * You can obtain a new license from the self-service license website. 
+
+* **The `bin` directory of the pLink installation requires read and write permissions.** 
+   * A quick way to test folder permissions:  
+     * Create a new text file (.txt) in the folder, write something, and check if it saves successfully.  
+   * For example, if you copied the installation folder from another computer instead of reinstalling, the folder often loses write permissions on the new computer.  
+
+* **Changes in the `Activation code`** in the registration window  
+   * Modifying hardware or reinstalling the operating system may cause the `Activation code` to change.  
+   * You can obtain a new activation code from the self-service license website. 
+
+---
+
 # 中文
 
 ## pLink3运行崩溃或时间过长-自我排查
@@ -345,5 +363,22 @@ Submit the following to help us diagnose issues:
 5. **若选择二硫键流程**：
    * `./tmps/`中有两个子任务: `basic_ss`, `complex_ss0`
    * 除主任务参数文件，也包括两个子任务的参数文件和日志文件。
+
+---
+
+## 注册问题
+
+### license失效
+
+* 不同电脑的license**不通用**，有时候**不同pLink版本**的license也不通用
+   * 在自助license网站获取新的即可
+
+* **pLink安装`bin`目录需要读写的权限**
+   * 测试文件夹有读写权限的简单办法：
+     * 在文件夹中新建一个文本txt文件，随便写点什么，看是否可以成功保存。
+   * 例如，不是重新安装，而是直接拷贝了另外一台电脑的安装文件夹，往往这个文件夹会在新电脑上丧失写的权限
+
+* **注册窗口`Activation code`变动**
+   * 更改电脑硬件或重装系统等，可能会引起`Activation code`变动，在自助license网站获取新的即可
 
 ---
