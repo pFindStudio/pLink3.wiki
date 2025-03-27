@@ -95,15 +95,32 @@
      ``[pLink3] Loaded 5000 spectra, 5000 / 123456``
    * Check if `.pf2` and `_pParse2Plus.flag` files are generated in the folder stored the raw files.
      * The number of `.pf2` and `_pParse2Plus.flag` files should match the number of raw files.
+
 2. **Important**: For different pLink versions, it's best to reprocess RAW files in a *new empty folder*, especially when switching between pLink2 and pLink3, as spectrum extraction algorithm is significantly different.
+
 3. **Select correct MS Data Format** for your data:
    * [Explanation of `MS Data Format` Options](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#choosing-ms-data-format)
-4. **For `RAW (Orbitrap)`**: Required to install MSFileReader.
+
+4. Selecting **`RAW (Orbitrap)` requires MSFileReader installation**:
    * Tutorial: [how-to-install-msfilereader](https://github.com/pFindStudio/pLink2/wiki/FAQ#how-to-install-msfilereader)
-6. **Sometimes RAW files may be corrupted**:
+      * The MSFileReader version must not be too high. Please follow the tutorial's requirements carefully.  
+   * When the following log appears, it means MSFileReader is not installed:
+      ```
+      [pXtract] Begin to extract C:\xxx.raw  
+      [pXtract] pXtract tries to use MSFileReader  
+      [pXtract] <Exception>: MSFileReader should be 32/64 bit version corresponding to pFind.  
+      [pXtract] <Exception>: Please ensure XRawfile2_x64.dll, fregistry_x64.dll, fileio_x64.dll are inside the directory: C:\Program Files\Thermo\MSFileReader.  
+      ```
+   * Please check:
+      * Whether files like `Fileio_x64.dll`, `fregistry_x64.dll`, and `XRawfile2_x64.dll` exist in the folder `C:\Program Files\Thermo\MSFileReader\`.
+      * Whether files like `fileio.dll`, `fregistry.dll`, and `XRawfile2.dll` exist in the folder `C:\Program Files (x86)\Thermo\MSFileReader\`.
+   * MSFileReader is not supported on Windows systems with `ARM` architecture chips.
+
+5. **Sometimes RAW files may be corrupted**:
    * Test with Thermo’s official Xcalibur software. If Xcalibur cannot open the file, it is corrupted.
    * If the raw files were downloaded from platforms like ProteomeXchange, try re-downloading them.
-7. **RAW file attributes**: Ensure file attribute is `A` (not `N`).
+
+6. **RAW file attributes**: Ensure file attribute is `A` (not `N`).
    Fix guide: [pXtract Exception: Find no raws in *.raw](https://github.com/pFindStudio/pLink2/issues/45)
 
 ---
@@ -249,14 +266,31 @@ Submit the following to help us diagnose issues:
      ``[pLink] Loaded 5000 spectra, 5000 / 123456``
    * 存放raw的文件夹中，有产生 `.pf2`和 `_pParse2Plus.flag`结尾的文件。
      * `_pParse2Plus.flag`文件数目应与raw总数相同。
+
 2. **注意**：不同版本的pLink，最好将raw文件单独放在一个**新的干净的**文件夹，重新让pLink提取谱图，**特别是pLink2和pLink3谱图提取有了较大的不同**。
+
 3. **不同仪器采集数据，选用正确的 `MS Data Format`**：
    * [`MS Data Format`各项的解释](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#%E9%80%89%E6%8B%A9ms-data-format)
+
 4. **选用 `RAW (Orbitrap)`，需要安装MSFileReader**：
    * 教程：[how-to-install-msfilereader](https://github.com/pFindStudio/pLink2/wiki/FAQ#how-to-install-msfilereader)
+      * MSFileReader版本不能过高，请注意教程中的要求。
+   * 当出现以下日志时，即没有安装MSFileReader:
+      ```
+      [pXtract] Begin to extract C:\xxx.raw
+      [pXtract] pXtract tries to use MSFileReader
+      [pXtract] <Exception>: MSFileReader should be 32/64 bit version corresponding to pFind.
+      [pXtract] <Exception>: Please reassure XRawfile2_x64.dll, fregistry_x64.dll, fileio_x64.dll are inside the directory: C:\Program Files\Thermo\MSFileReader.
+      ```
+   * 请检查：
+      * `C:\Program Files\Thermo\MSFileReader\`文件夹中是否存在`Fileio_x64.dll`，`fregistry_x64.dll`，`XRawfile2_x64.dll`等文件。
+      * `C:\Program Files (x86)\Thermo\MSFileReader\`文件夹中是否存在`fileio.dll`，`fregistry.dll`，`XRawfile2.dll`等文件。
+   * `ARM`架构芯片的windows系统不支持MSFileReader。
+
 5. **有时raw文件会有损坏**：
    * 可通过Thermo官方的Xcalibur软件测试。若Xcalibur也打不开，证明raw文件已损坏。
    * 若是从ProteomeXchange等平台上下载的raw，可以尝试重新下载。
+
 6. **raw文件属性为 `N`，修改为 `A`**。
    * 教程: [pXtract Exception: Find no raws in *.raw](https://github.com/pFindStudio/pLink2/issues/45)
 
