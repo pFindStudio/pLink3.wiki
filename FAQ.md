@@ -34,7 +34,7 @@
      * `./RerankOut/RerankOut.exe`
      * `./pLinkFDR/pLinkFDR.exe`
    * If any EXE is missing, restore it from your antivirus quarantine and whitelist the folder. Reinstallation may also help.
-   * Rest assured: We've scanned our software with Windows Defender—it is safe.
+   * **Rest assured: We've scanned our software with Windows Defender—it is safe.**
 
 3. **Verify Integrity of pLink BAT Scripts**
    * pLink internally executes BAT scripts (`.bat`) to complete specific tasks (these are safe operations calling pLink's own modules). 
@@ -53,18 +53,23 @@
       * `./bin/RerankOut.bat`  
       * `./bin/pLinkFDR.bat`  
 
-4. **Memory Requirements**:
+4. **Antivirus Software Blocking Program Execution**
+   * Some users reportedthat despite verifying a complete installation, pLink3 still stopped immediately upon start. It was later discovered that `360 Security` was blocking the program from running.
+   * Please check if any antivirus software pop-up appears when running pLink3.
+   * Besides `360 Safeguard`, other antivirus software that may interfere includes: Microsoft Defender, McAfee, Jiangmin, Kingsoft Antivirus, Huorong, etc.
+
+5. **Memory Requirements**:
    * The more CPU threads or processes you set, the more memory will be required.
    * The more variable modifications you add, the more memory will be needed.
    * When setting only one variable modification `Oxidation[M]`, **each thread** will require approximately 1-2GB RAM.
 
-5. **Avoid spaces or special characters in pLink3 installation path**:
+6. **Avoid spaces or special characters in pLink3 installation path**:
    * Possible issues: Spaces in the computer username. 
    * Common issues: Spaces in installation folders like `Program Files` or `Program Files (x86)`.
    * Do not include special characters, such as: Chinese, `=`, non-Latin scripts, etc. 
    * Recommended path format: Use only numbers, English letters, `.`, `-`, `_`, etc.  
 
-6. **Ensure read/write permissions** for:
+7. **Ensure read/write permissions** for:
    * pLink3 installation directory (especially `./bin/`)
    * Folders containing RAW files, FASTA databases, and search task results.
    * Quick test: Create/edit a TXT file in these folders to verify permissions.
@@ -183,7 +188,7 @@ Submit the following to help us diagnose issues:
      * `./RerankOut/RerankOut.exe`
      * `./pLinkFDR/pLinkFDR.exe`
    * 若发现部分exe缺失，请从杀毒软件中还原放出，并设入白名单，也可重新安装。
-   * 请放心，我们使用windows defender扫描过，我们的软件是安全的。
+   * **请放心，我们使用windows defender扫描过，我们的软件是安全的。**
 
 3. **确认pLink调用的bat脚本完整**
    * pLink内部通过调用一些bat脚本来完成某些环节的任务（这是安全的，都是在调用pLink自己的模块）。
@@ -202,18 +207,23 @@ Submit the following to help us diagnose issues:
       * `./bin/RerankOut.bat`
       * `./bin/pLinkFDR.bat`
 
-4. **足够的内存**：
+4. **杀毒软件拦截程序运行**
+   * 有用户报告，尽管已检查安装完整，但仍然在pLink3运行开始即停止，最后发现是`360安全卫士`拦截了程序运行。
+   * 请注意pLink3运行时，是否有杀毒软件拦截弹窗。
+   * 除`360安全卫士`拦截，其它杀毒软件可能还包括：Microsoft Defender、McAfee、江民、金山毒霸、火绒等。
+
+5. **足够的内存**：
    * 设置的CPU线程数或进程越多，需要的内存越多。
    * 可变修饰越多，需要的内存越多。
    * 在仅设置一个可变修饰`Oxidation[M]`时，每个线程大约需要1-2GB的内存。
 
-5. **pLink3安装路径中不要带空格或特殊字符**：
+6. **pLink3安装路径中不要带空格或特殊字符**：
    * 可能电脑用户名中有空格。
    * 安装在了带空格的文件夹中，例如 `Program Files`、`Program Files (x86)`。
    * 不要含特殊字符，包括：中文、`=`、小语种等。
    * 安装路径建议：最好仅由数字、英文字母、`.`、`-`、`_`等组成。
 
-6. **pLink3相关文件夹有读写的权限**：
+7. **pLink3相关文件夹有读写的权限**：
    * 包括pLink3安装目录的 `./bin/`文件夹，储存raw、fasta、任务结果等文件夹。
    * 测试文件夹有读写权限的简单办法：
      * 在文件夹中新建一个文本txt文件，随便写点什么，看是否可以成功保存。
