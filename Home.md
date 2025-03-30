@@ -8,6 +8,7 @@ Welcome to the pLink3 wiki!
 ## EasyTutorial
 * [Choosing MS Data Format](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#choosing-ms-data-format)
 * [Choosing Multi-process or Multi-thread](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#choosing-multi-process-or-multi-thread)
+* [Add New Crosslinker](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#add-new-crosslinker)
 
 ---
 ## FAQ
@@ -25,6 +26,7 @@ Welcome to the pLink3 wiki!
 ## 简易教程
 * [选择MS Data Format](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#%E9%80%89%E6%8B%A9ms-data-format)
 * [选择Multi-process或Multi-thread](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#%E9%80%89%E6%8B%A9multi-process%E6%88%96multi-thread)
+* [新增交联剂](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#%E6%96%B0%E5%A2%9E%E4%BA%A4%E8%81%94%E5%89%82)
 
 ---
 
