@@ -77,6 +77,65 @@
 
 ---
 
+## Add New Crosslinker
+* **Supported Crosslinker Types**
+  * Chemical crosslinking, mass spectrometry non-cleavable (MS-non-Cleavable), e.g., DSS
+  * Chemical crosslinking, mass spectrometry cleavable (MS-Cleavable), e.g., DSSO
+  * Endogenous crosslinking, e.g., disulfide bonds (SS), zero-length crosslinking between amino acids (e.g., [Tyr-Tyr](https://doi.org/10.3390/antiox12040786))
+* **Method**: Open `pConfig.exe` and select the `Linkers` tab
+  * [wiki_tutorial_add_new_linker](https://github.com/pFindStudio/pLink3/raw/main/images/wiki_tutorial_add_new_linker.png)
+  * ![](https://github.com/pFindStudio/pLink3/raw/main/images/wiki_tutorial_add_new_linker.png)
+
+* **To configure a new crosslinker, mimic existing ones**
+  * For example, in the above screenshot, the parameters for the MS-Cleavable `DSSO` crosslinker
+
+* **Parameter Definitions**
+  * `Name`: Crosslinker name 
+    * **Note**: The name must not contain spaces or special characters  
+    * Avoid special characters, including: Chinese, `=`, non-English letters, etc. 
+    * Recommendation: It is best to consist only of numbers, English letters, `-`, `_`, etc.
+  * `AlphaSites`/`BetaSites`: Reactive sites of the crosslinker 
+    * `[` denotes the protein N-terminus, `]` denotes the protein C-terminus 
+    * For asymmetric crosslinkers, `AlphaSites` and `BetaSites` can be different  
+    * For multiple reactive sites, list the amino acid letters (e.g., `DE`)
+  * `LinkerMass`: The extra mass added after the crosslinker reaction
+  * `MonoMass`: The extra mass when the crosslinker reacts at only one end
+    * If multiple `monolink` forms exist, fill in only the most significant one here; the others can be set as a `variable modification` in the search parameters
+  * `LinkerComposition`: The chemical composition added after the crosslinker reaction
+  * `MonoComposition`: The chemical composition added when the crosslinker reacts at only one end
+  * `MSCleavable`: Whether the crosslinker arm are cleavable during MS fragmentation
+  * `LongMass`/`ShortMass`: The residual modification mass after crosslinker arm cleavage  
+    * `Long` is the larger residual mass, `Short` is the smaller one 
+    * If more than two cleavage types exist, fill in only the two most significant ones
+
+* **Important**: **`LinkerComposition` and `MonoComposition` must be filled in correctly**, as the software uses these to recalculate crosslinker related masses.
+
+* If unsure how to set the chemical composition or mass of the crosslinker, **it is recommended to consult the official documentation or literature**
+  * For example, for the DSSO crosslinker:
+    * [Thermo's DSSO crosslinker documentation](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0016303_MSCleavableCrosslinkers_PI.pdf)
+    * [Original publication for the DSSO crosslinker](https://doi.org/10.1074/mcp.M110.002212)
+  * For example, for the DSS/BS3 crosslinker:
+    * [Thermo's DSS crosslinker documentation](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0011240_DSS_BS3_CrsLnk_UG.pdf)
+  * Reference websites:
+    * [Thermo Protein Crosslinking](http://www.piercenet.com/Products/Browse.cfm?fldID=0203)
+    * [Creative Molecules](http://www.creativemolecules.com)
+
+* **Isotope Labeled Crosslinkers**
+  * `H` or `1H` denotes hydrogen, `2H` denotes deuterium.
+  * `N` or `14N` denotes nitrogen, `15N` denotes its isotope.
+  * `C` denotes carbon, `13C` denotes its isotope.
+  * For example: Configuration for **DSS-D12** 
+    * DSS-D12 means 12 hydrogen atoms in DSS are replaced by 12 deuterium atoms  
+    * Reference documentation: [DSS-H12/D12](http://www.creativemolecules.com/001S%20Product%20Info.pdf)  
+    * `LinkerMass`: 150.1434042  
+    * `MonoMass`: 168.1539675  
+    * `LinkerCompostion`: C(8)1H(-2)2H(12)O(2)  
+    * `MonoCompostion`: C(8)2H(12)O(3)
+
+---
+
+---
+
 # 中文
 
 ## 选择`MS Data Format`
@@ -143,5 +202,61 @@
     * 问题排查可参考：[pLink3运行崩溃或时间过长-自我排查](https://github.com/pFindStudio/pLink3/wiki/FAQ#plink3%E8%BF%90%E8%A1%8C%E5%B4%A9%E6%BA%83%E6%88%96%E6%97%B6%E9%97%B4%E8%BF%87%E9%95%BF-%E8%87%AA%E6%88%91%E6%8E%92%E6%9F%A5)
 
 
+---
+
+## 新增交联剂
+* **支持交联剂类型**
+  * 化学交联，质谱不可断裂（MS-non-Cleavable），例如DSS
+  * 化学交联，质谱可断裂（MS-Cleavable），例如DSSO
+  * 内源性交联，例如二硫键（SS）、氨基酸零距离交联（例如[Tyr-Tyr](https://doi.org/10.3390/antiox12040786)）
+* **方法**：打开`pConfig.exe`，选择`Linkers`栏
+  * [wiki_tutorial_add_new_linker](https://github.com/pFindStudio/pLink3/raw/main/images/wiki_tutorial_add_new_linker.png)
+  * ![](https://github.com/pFindStudio/pLink3/raw/main/images/wiki_tutorial_add_new_linker.png)
+
+* **配置新交联剂，可模仿已有交联剂**
+  * 例如上图示例，MS-Cleavable的`DSSO`交联剂参数
+
+* **参数含义**
+  * `Name`：交联剂名称
+    * **注意**：交联剂名称不能含空格或特殊字符
+    * 不要含特殊字符，包括：中文、`=`、小语种等
+    * 建议：最好仅由数字、英文字母、`-`、`_`等组成
+  * `AlphaSites`/`BetaSites`：交联反应位点
+    * `[`表示蛋白质N端，`]`表示蛋白质C端
+    * 非对称交联剂，`AlphaSites`和`BetaSites`可不同
+    * 多反应位点，可填多个氨基酸字母，例如`DE`
+  * `LinkerMass`：交联剂反应后，多出的质量
+  * `MonoMass`：交联剂仅一端反应，多出的质量
+    * 如存在多种`monolink`形式，此处可仅填其中最显著的一种，其它的可以当做`可变修饰`设置为搜索参数
+  * `LinkerComposition`：交联剂反应后，多出的化学组成
+  * `MonoComposition`：交联剂仅一端反应，多出的化学组成
+  * `MSCleavable`：交联臂在质谱碎裂过程中是否可断裂
+  * `LongMass`/`ShortMass`：交联臂断裂后，残留的修饰质量
+    * `Long`为残留质量大者，`Short`为残留质量小者
+    * 若存在超过2种断裂类型，此处可仅填最显著的2种
+
+* **注意**：**`LinkerComposition`、`MonoComposition`需要填写正确**，软件内部会利用化学组成，再计算一遍交联剂的相关质量。
+
+* 在不知道怎么设置交联剂化学组成或质量时，**建议查阅官方文档或文献**
+  * 例如，DSSO交联剂
+    * [Thermo的DSSO交联剂文档](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0016303_MSCleavableCrosslinkers_PI.pdf)
+    * [DSSO交联剂原始文献](https://doi.org/10.1074/mcp.M110.002212)
+  * 例如，DSS/BS3交联剂
+    * [Thermo的DSS交联剂文档](https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0011240_DSS_BS3_CrsLnk_UG.pdf)
+  * 可参考网站
+    * [Thermo Protein Crosslinking](http://www.piercenet.com/Products/Browse.cfm?fldID=0203)
+    * [Creative Molecules](http://www.creativemolecules.com)
+
+* **同位素标记的交联剂**
+  * `H`或`1H`表示氢原子，`2H`表示氘原子
+  * `N`或`14N`表示氮原子，`15N`表示其同位素
+  * `C`表示碳原子，`13C`表示其同位素
+  * 例如：DSS-D12的参数配置
+    * DSS-D12意为DSS的12个氢原子被12个氘原子取代
+    * 参考文档：[DSS-H12/D12](http://www.creativemolecules.com/001S%20Product%20Info.pdf)
+    * `LinkerMass`: 150.1434042
+    * `MonoMass`: 168.1539675
+    * `LinkerCompostion`: C(8)1H(-2)2H(12)O(2)
+    * `MonoCompostion`: C(8)2H(12)O(3)
 
 ---
