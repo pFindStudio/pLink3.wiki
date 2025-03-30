@@ -3,6 +3,7 @@
 ---
 ## EasyTutorial
 * [Choosing MS Data Format](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#choosing-ms-data-format)
+* [Choosing Multi-process or Multi-thread](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#choosing-multi-process-or-multi-thread)
 
 ---
 ## FAQ
@@ -19,6 +20,7 @@
 ---
 ## 简易教程
 * [选择MS Data Format](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#%E9%80%89%E6%8B%A9ms-data-format)
+* [选择Multi-process或Multi-thread](https://github.com/pFindStudio/pLink3/wiki/EasyTutorial#%E9%80%89%E6%8B%A9multi-process%E6%88%96multi-thread)
 
 ---
 
