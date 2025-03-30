@@ -49,7 +49,31 @@
    * For instruments not natively supported by pLink, you may use third-party tools like [MSConvert](https://proteowizard.sourceforge.io/download.html) to export `MGF` as input. (Functional but suboptimal - better than nothing)
 
 
+---
 
+## Choosing `Multi-process` or `Multi-thread`
+
+* For versions greater than `pLink3.0.16`, a new multi-process mode (`Multi-process`) has been added.
+
+* **Multi-thread mode (`Multi-thread`)**
+  * The entire search workflow is handled by only 1 process. On this single process, multiple threads are allocated.
+  * `RAW` files are searched sequentially, meaning the next `RAW` file will only be searched after the current one is completed.
+
+* **Multi-process mode (`Multi-process`)**
+  * Some parts of pLink only support single-thread operation, such as serial file reading and writing. During these parts, CPU resources cannot be fully utilized, which affects the overall search speed.
+  * The motivation behind designing `Multi-process` is to maximize the utilization of CPU resources as configured in the parameters.
+  * In `Multi-process` mode, the number of processes and threads per process are automatically allocated by the program, but the total CPU usage will not exceed the configured `CPU Number`.
+  * `Multi-process` searches multiple `RAW` files in parallel, merging the results at the end and performing `FDR` quality control together.
+
+### Recommendations for `Multi-process` or `Multi-thread`
+* Whether you choose `Multi-process` or `Multi-thread`, it has almost no effect on the identification results. It only relates to the allocation of CPU resources.
+* We strongly recommend using `Multi-process` when there are many `RAW` files, as **it will be faster**.
+* When there is only one `RAW` file, there is no difference between `Multi-process` and `Multi-thread`.
+* If choosing `Multi-process` gets stuck at the following log, and you do not see the process of loading spectra, you can try switching to `Multi-thread` to see if it runs normally.
+    ```
+    [MultiProcess] Start...
+    ```
+    * For troubleshooting, please refer to: [Self-Troubleshooting for pLink3 Crashes or Prolonged Runtime](https://github.com/pFindStudio/pLink3/wiki/FAQ#self-troubleshooting-for-plink3-crashes-or-prolonged-runtime)
 
 ---
 
@@ -90,5 +114,34 @@
 
 * **若有仪器类型pLink没有原生支持**
    * 若某些仪器类型pLink没有原生支持，也可以使用第三方工具导出`MGF`格式作为输入，例如[MSConvert](https://proteowizard.sourceforge.io/download.html)。（仅限跑通pLink软件，有总比没有强）
+
+---
+
+## 选择`Multi-process`或`Multi-thread`
+
+* 大于`pLink3.0.16`的版本，新增多进程模式（`Multi-process`）。
+
+* **多线程模式（`Multi-thread`）**
+  * 搜索的全流程，仅1个process在工作。在这1个process的基础上，分配多线程。
+  * `RAW`文件是一个接一个顺序搜索，即仅上一个`RAW`搜索完毕，才会进行下一个`RAW`的搜索。
+
+* **多进程模式（`Multi-process`）**
+  * pLink的部分环节仅支持单线程工作，例如串行的文件读写。在这些环节时，无法充分利用CPU资源，影响整体的搜索速度。
+  * 设计`Multi-process`的动机，即是尽可能充分利用设定的CPU资源。
+  * `Multi-process`模式，进程数和每个进程的线程数由程序自动分配，但总的CPU利用数不会超过设定的`CPU Number`。
+  * `Multi-process`会并行地同时搜索多个`RAW`，在最后合并结果，并一起进行`FDR`质控。
+
+
+### `Multi-process`和`Multi-thread`选择建议
+* 不管选择`Multi-process`, 还是`Multi-thread`，对鉴定结果几乎没有影响，仅与CPU资源的分配有关系。
+* 我们强烈建议在`RAW`文件比较多时，使用`Multi-process`，**速度会更快**。
+* 一个`RAW`文件时，`Multi-process`和`Multi-thread`没有区别。
+* 如果选择`Multi-process`一直卡在如下日志，没有看到载入谱图的过程，可以尝试切换`Multi-thread`看是否能正常运行
+    ```
+    [MultiProcess] Start...
+    ```
+    * 问题排查可参考：[pLink3运行崩溃或时间过长-自我排查](https://github.com/pFindStudio/pLink3/wiki/FAQ#plink3%E8%BF%90%E8%A1%8C%E5%B4%A9%E6%BA%83%E6%88%96%E6%97%B6%E9%97%B4%E8%BF%87%E9%95%BF-%E8%87%AA%E6%88%91%E6%8E%92%E6%9F%A5)
+
+
 
 ---
